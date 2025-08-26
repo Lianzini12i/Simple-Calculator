@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+        .phone{
+            width: 21vw;
+            height: 90vh;
+            border-radius: 22px;
+            background-color: black;
+        }
+        #tobeCalc{
+            height: 20vh;
+            text-align: left;
+            color: white;
+            font-size: 40px;
+            font-weight: bolder;
+            display: flex;
+            align-items: center;
+            padding-left: 5px;
+        }
+        #output{
+            height: 20vh;
+            text-align: right;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            padding-right: 5px;
+        }
+        .buttons{
+            display: flex;
+            padding-bottom: 20px;
+            place-self: center;
+        }
+        button{
+            border-radius: 50%;
+            width: 4.3vw;
+            height: 9.6vh;
+            background-color: black;
+            border: none;
+            color: white;
+            margin: 1px;
+        }
+        #orange{
+            background-color: orangered;
+        }
+        #oranged{
+            background-color: orange;
+        }
+        #grey{
+            background-color: grey;
+        }
+    </style>
+</head>
+<body>
+    <main class="phone">
+        <div id="tobeCalc"></div>
+        <div id="output"></div>
+            <div class="buttons">
+
+                <div>
+                    <button onclick="clearAll()" id="grey">C</button>
+                    <button onclick="one()">1</button>
+                    <button onclick="four()">4</button>
+                    <button onclick="seven()">7</button>
+                    <button onclick="zero()">0</button>
+                </div>
+
+                        <br>
+
+                <div>
+                    <button onclick="mod()" id="grey">mod</button>
+                    <button onclick="two()">2</button>
+                    <button onclick="five()">5</button>
+                    <button onclick="eight()">8</button>
+                    <button onclick="dot()">.</button>
+                </div>
+
+                        <br>
+
+                <div>
+                    <button onclick="percent()" id="grey">%</button>
+                    <button onclick="three()">3</button>
+                    <button onclick="six()">6</button>
+                    <button onclick="nine()">9</button>
+                    <button onclick="square()" id="orange">x^2</button>
+                </div>
+                        <br>
+
+                  <div>
+                    <button onclick="divide()" id="orange">/</button>
+                    <button onclick="multiply()" id="orange">x</button>
+                    <button onclick="subtract()" id="orange">-</button>
+                    <button onclick="add()" id="orange">+</button>
+                    <button onclick="calculate()" id="oranged">=</button>
+                </div>
+
+            </div>
+    </main>
+</body>
+</html>
+<script>
+    let first = "";
+    let math = "";
+    let second = "";
+
+    let tobeCalc = document.getElementById('tobeCalc')
+    let output = document.getElementById('output')
+
+    function zero() {tobeCalc.innerHTML += "0"}
+    function one() {tobeCalc.innerHTML += "1"}
+    function two() {tobeCalc.innerHTML += "2"}
+    function three() {tobeCalc.innerHTML += "3"}
+    function four() {tobeCalc.innerHTML += "4"}
+    function five() {tobeCalc.innerHTML += "5"}
+    function six() {tobeCalc.innerHTML += "6"}
+    function seven() {tobeCalc.innerHTML += "7"}
+    function eight() {tobeCalc.innerHTML += "8"}
+    function nine() {tobeCalc.innerHTML += "9"}
+    function dot() {tobeCalc.innerHTML += "."}
+
+    function add() {first = tobeCalc.innerHTML; math = "+"; tobeCalc.innerHTML=""}
+    function subtract() {first = tobeCalc.innerHTML; math = "-"; tobeCalc.innerHTML=""}
+    function multiply() {first = tobeCalc.innerHTML; math = "x"; tobeCalc.innerHTML=""}
+    function divide() {first = tobeCalc.innerHTML; math = "/"; tobeCalc.innerHTML=""}
+    function mod() {first = tobeCalc.innerHTML; math = "mod"; tobeCalc.innerHTML=""}
+
+    function percent() {
+        let a = +(tobeCalc.innerHTML)
+        output.innerHTML = a/100
+    }
+    function square() {
+        let b = +(tobeCalc.innerHTML)
+        output.innerHTML = b * b
+    }
+    function clearAll() {
+        tobeCalc.innerHTML = ""; 
+        output.innerHTML = ""; 
+        first = ""
+        math = ""
+        second = ""
+        
+    }
+
+    function calculate() {
+        second = tobeCalc.innerHTML;
+        let x= ""
+
+        if (math === "+") { 
+            x = +first + +second
+        } else if (math === "-") {
+            x = +first - +second
+        }  else if (math === "x") {
+            x = +first * +second
+        } else if (math === "/") {
+            x = +first / +second
+        }   else if (math === "mod") {
+            x = +first % +second
+        }
+        output.innerHTML = x
+    }
+
+</script>
